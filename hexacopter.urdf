@@ -1,0 +1,430 @@
+<?xml version="1.0"?>
+<robot name="hexacopter_flat6">
+
+  <properties 
+    kf="5.0e-8" 
+    km="7.5e-10" 
+    arm="0.25" 
+    thrust2weight="3.0"
+    prop_radius="0.08"
+  />
+
+  <!-- ==================== 中心机身 ==================== -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.2"/>
+      <inertia ixx="0.015" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.03"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder length="0.06" radius="0.09"/></geometry>
+      <material name="body_grey"><color rgba="0.35 0.35 0.38 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.035" rpy="0 0 0"/>
+      <geometry><cylinder length="0.01" radius="0.05"/></geometry>
+      <material name="top_black"><color rgba="0.08 0.08 0.08 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder length="0.06" radius="0.09"/></geometry>
+    </collision>
+  </link>
+
+  <!-- ==================== 6 个机臂 ==================== -->
+
+  <!-- 机臂 1：0° -->
+  <link name="arm1_link">
+    <inertial>
+      <origin xyz="0.125 0 0" rpy="0 0 0"/>
+      <mass value="0.06"/>
+      <inertia ixx="6e-5" ixy="0" ixz="0" iyy="6e-5" iyz="0" izz="6e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.125 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.25 0.024 0.010"/></geometry>
+      <material name="carbon"><color rgba="0.12 0.12 0.12 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.125 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.25 0.024 0.010"/></geometry>
+    </collision>
+  </link>
+  <joint name="arm1_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm1_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- 机臂 2：60° -->
+  <link name="arm2_link">
+    <inertial>
+      <origin xyz="0.125 0 0" rpy="0 0 0"/>
+      <mass value="0.06"/>
+      <inertia ixx="6e-5" ixy="0" ixz="0" iyy="6e-5" iyz="0" izz="6e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.125 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.25 0.024 0.010"/></geometry>
+      <material name="carbon"><color rgba="0.12 0.12 0.12 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.125 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.25 0.024 0.010"/></geometry>
+    </collision>
+  </link>
+  <joint name="arm2_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm2_link"/>
+    <origin xyz="0 0 0" rpy="0 0 1.0472"/>
+  </joint>
+
+  <!-- 机臂 3：120° -->
+  <link name="arm3_link">
+    <inertial>
+      <origin xyz="0.125 0 0" rpy="0 0 0"/>
+      <mass value="0.06"/>
+      <inertia ixx="6e-5" ixy="0" ixz="0" iyy="6e-5" iyz="0" izz="6e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.125 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.25 0.024 0.010"/></geometry>
+      <material name="carbon"><color rgba="0.12 0.12 0.12 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.125 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.25 0.024 0.010"/></geometry>
+    </collision>
+  </link>
+  <joint name="arm3_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm3_link"/>
+    <origin xyz="0 0 0" rpy="0 0 2.0944"/>
+  </joint>
+
+  <!-- 机臂 4：180° -->
+  <link name="arm4_link">
+    <inertial>
+      <origin xyz="0.125 0 0" rpy="0 0 0"/>
+      <mass value="0.06"/>
+      <inertia ixx="6e-5" ixy="0" ixz="0" iyy="6e-5" iyz="0" izz="6e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.125 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.25 0.024 0.010"/></geometry>
+      <material name="carbon"><color rgba="0.12 0.12 0.12 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.125 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.25 0.024 0.010"/></geometry>
+    </collision>
+  </link>
+  <joint name="arm4_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm4_link"/>
+    <origin xyz="0 0 0" rpy="0 0 3.1416"/>
+  </joint>
+
+  <!-- 机臂 5：240° -->
+  <link name="arm5_link">
+    <inertial>
+      <origin xyz="0.125 0 0" rpy="0 0 0"/>
+      <mass value="0.06"/>
+      <inertia ixx="6e-5" ixy="0" ixz="0" iyy="6e-5" iyz="0" izz="6e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.125 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.25 0.024 0.010"/></geometry>
+      <material name="carbon"><color rgba="0.12 0.12 0.12 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.125 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.25 0.024 0.010"/></geometry>
+    </collision>
+  </link>
+  <joint name="arm5_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm5_link"/>
+    <origin xyz="0 0 0" rpy="0 0 4.1888"/>
+  </joint>
+
+  <!-- 机臂 6：300° -->
+  <link name="arm6_link">
+    <inertial>
+      <origin xyz="0.125 0 0" rpy="0 0 0"/>
+      <mass value="0.06"/>
+      <inertia ixx="6e-5" ixy="0" ixz="0" iyy="6e-5" iyz="0" izz="6e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.125 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.25 0.024 0.010"/></geometry>
+      <material name="carbon"><color rgba="0.12 0.12 0.12 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.125 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.25 0.024 0.010"/></geometry>
+    </collision>
+  </link>
+  <joint name="arm6_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm6_link"/>
+    <origin xyz="0 0 0" rpy="0 0 5.2360"/>
+  </joint>
+
+  <!-- ============================================================ -->
+  <!-- 6 个电机（独立 Link，视觉上只是圆柱体，不参与螺旋桨动画）    -->
+  <!-- ============================================================ -->
+
+  <link name="motor0_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.001"/>
+      <inertia ixx="1e-8" ixy="0" ixz="0" iyy="1e-8" iyz="0" izz="1e-8"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder length="0.025" radius="0.018"/></geometry>
+      <material name="motor"><color rgba="0.2 0.2 0.2 1"/></material>
+    </visual>
+  </link>
+  <joint name="motor0_joint" type="fixed">
+    <parent link="arm1_link"/>
+    <child link="motor0_link"/>
+    <origin xyz="0.25 0 0.02" rpy="0 0 0"/>
+  </joint>
+
+  <link name="motor1_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.001"/>
+      <inertia ixx="1e-8" ixy="0" ixz="0" iyy="1e-8" iyz="0" izz="1e-8"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder length="0.025" radius="0.018"/></geometry>
+      <material name="motor"><color rgba="0.2 0.2 0.2 1"/></material>
+    </visual>
+  </link>
+  <joint name="motor1_joint" type="fixed">
+    <parent link="arm2_link"/>
+    <child link="motor1_link"/>
+    <origin xyz="0.25 0 0.02" rpy="0 0 0"/>
+  </joint>
+
+  <link name="motor2_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.001"/>
+      <inertia ixx="1e-8" ixy="0" ixz="0" iyy="1e-8" iyz="0" izz="1e-8"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder length="0.025" radius="0.018"/></geometry>
+      <material name="motor"><color rgba="0.2 0.2 0.2 1"/></material>
+    </visual>
+  </link>
+  <joint name="motor2_joint" type="fixed">
+    <parent link="arm3_link"/>
+    <child link="motor2_link"/>
+    <origin xyz="0.25 0 0.02" rpy="0 0 0"/>
+  </joint>
+
+  <link name="motor3_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.001"/>
+      <inertia ixx="1e-8" ixy="0" ixz="0" iyy="1e-8" iyz="0" izz="1e-8"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder length="0.025" radius="0.018"/></geometry>
+      <material name="motor"><color rgba="0.2 0.2 0.2 1"/></material>
+    </visual>
+  </link>
+  <joint name="motor3_joint" type="fixed">
+    <parent link="arm4_link"/>
+    <child link="motor3_link"/>
+    <origin xyz="0.25 0 0.02" rpy="0 0 0"/>
+  </joint>
+
+  <link name="motor4_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.001"/>
+      <inertia ixx="1e-8" ixy="0" ixz="0" iyy="1e-8" iyz="0" izz="1e-8"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder length="0.025" radius="0.018"/></geometry>
+      <material name="motor"><color rgba="0.2 0.2 0.2 1"/></material>
+    </visual>
+  </link>
+  <joint name="motor4_joint" type="fixed">
+    <parent link="arm5_link"/>
+    <child link="motor4_link"/>
+    <origin xyz="0.25 0 0.02" rpy="0 0 0"/>
+  </joint>
+
+  <link name="motor5_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.001"/>
+      <inertia ixx="1e-8" ixy="0" ixz="0" iyy="1e-8" iyz="0" izz="1e-8"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder length="0.025" radius="0.018"/></geometry>
+      <material name="motor"><color rgba="0.2 0.2 0.2 1"/></material>
+    </visual>
+  </link>
+  <joint name="motor5_joint" type="fixed">
+    <parent link="arm6_link"/>
+    <child link="motor5_link"/>
+    <origin xyz="0.25 0 0.02" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ============================================================ -->
+  <!-- 6 个螺旋桨：每个 Link 只有一个 visual（螺旋桨网格），        -->
+  <!-- 关节为 continuous，父 Link 为对应的电机 Link                  -->
+  <!-- ============================================================ -->
+
+  <!-- prop0：机臂1，红色 CCW -->
+  <link name="prop0_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.015"/>
+      <inertia ixx="5e-7" ixy="0" ixz="0" iyy="5e-7" iyz="0" izz="5e-7"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.01" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="D:/Python 3.13/Lib/site-packages/genesis/assets/urdf/drones/propeller0.obj"
+              scale="3.5 3.5 3.5"/>
+      </geometry>
+      <material name="prop_red"><color rgba="0.85 0.15 0.15 1"/></material>
+    </visual>
+  </link>
+  <joint name="prop0_joint" type="continuous">
+    <parent link="motor0_link"/>
+    <child link="prop0_link"/>
+    <origin xyz="0 0 0.0125" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <!-- prop1：机臂2，蓝色 CW -->
+  <link name="prop1_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.015"/>
+      <inertia ixx="5e-7" ixy="0" ixz="0" iyy="5e-7" iyz="0" izz="5e-7"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.01" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="D:/Python 3.13/Lib/site-packages/genesis/assets/urdf/drones/propeller1.obj"
+              scale="3.5 3.5 3.5"/>
+      </geometry>
+      <material name="prop_blue"><color rgba="0.15 0.3 0.85 1"/></material>
+    </visual>
+  </link>
+  <joint name="prop1_joint" type="continuous">
+    <parent link="motor1_link"/>
+    <child link="prop1_link"/>
+    <origin xyz="0 0 0.0125" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <!-- prop2：机臂3，红色 CCW -->
+  <link name="prop2_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.015"/>
+      <inertia ixx="5e-7" ixy="0" ixz="0" iyy="5e-7" iyz="0" izz="5e-7"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.01" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="D:/Python 3.13/Lib/site-packages/genesis/assets/urdf/drones/propeller0.obj"
+              scale="3.5 3.5 3.5"/>
+      </geometry>
+      <material name="prop_red"><color rgba="0.85 0.15 0.15 1"/></material>
+    </visual>
+  </link>
+  <joint name="prop2_joint" type="continuous">
+    <parent link="motor2_link"/>
+    <child link="prop2_link"/>
+    <origin xyz="0 0 0.0125" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <!-- prop3：机臂4，蓝色 CW -->
+  <link name="prop3_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.015"/>
+      <inertia ixx="5e-7" ixy="0" ixz="0" iyy="5e-7" iyz="0" izz="5e-7"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.01" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="D:/Python 3.13/Lib/site-packages/genesis/assets/urdf/drones/propeller1.obj"
+              scale="3.5 3.5 3.5"/>
+      </geometry>
+      <material name="prop_blue"><color rgba="0.15 0.3 0.85 1"/></material>
+    </visual>
+  </link>
+  <joint name="prop3_joint" type="continuous">
+    <parent link="motor3_link"/>
+    <child link="prop3_link"/>
+    <origin xyz="0 0 0.0125" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <!-- prop4：机臂5，红色 CCW -->
+  <link name="prop4_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.015"/>
+      <inertia ixx="5e-7" ixy="0" ixz="0" iyy="5e-7" iyz="0" izz="5e-7"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.01" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="D:/Python 3.13/Lib/site-packages/genesis/assets/urdf/drones/propeller0.obj"
+              scale="3.5 3.5 3.5"/>
+      </geometry>
+      <material name="prop_red"><color rgba="0.85 0.15 0.15 1"/></material>
+    </visual>
+  </link>
+  <joint name="prop4_joint" type="continuous">
+    <parent link="motor4_link"/>
+    <child link="prop4_link"/>
+    <origin xyz="0 0 0.0125" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <!-- prop5：机臂6，蓝色 CW -->
+  <link name="prop5_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.015"/>
+      <inertia ixx="5e-7" ixy="0" ixz="0" iyy="5e-7" iyz="0" izz="5e-7"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.01" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="D:/Python 3.13/Lib/site-packages/genesis/assets/urdf/drones/propeller1.obj"
+              scale="3.5 3.5 3.5"/>
+      </geometry>
+      <material name="prop_blue"><color rgba="0.15 0.3 0.85 1"/></material>
+    </visual>
+  </link>
+  <joint name="prop5_joint" type="continuous">
+    <parent link="motor5_link"/>
+    <child link="prop5_link"/>
+    <origin xyz="0 0 0.0125" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+</robot>
